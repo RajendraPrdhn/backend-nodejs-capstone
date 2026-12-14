@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secondchanceapp
+  labels:
+    app: secondchanceapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secondchanceapp
+  template:
+    metadata:
+      labels:
+        app: secondchanceapp
+    spec:
+      containers:
+        - name: secondchanceapp
+          image: us.icr.io/sn-labs-u25191020123/secondchanceapp
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3060
