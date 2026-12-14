@@ -20,7 +20,7 @@ connectToDatabase().then(() => {
 
 
 app.use(express.json());
-
+app.use(express.static(require('path').join(__dirname, 'public')));
 // Route files
 
 // authRoutes Step 2: import the authRoutes and store in a constant called authRoutes
